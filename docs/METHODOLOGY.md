@@ -2,15 +2,15 @@
 
 ## Fair value and quotes
 
-The midpoint is `(best_bid + best_ask) / 2`. The microprice is `(best_ask * bid_depth + best_bid * ask_depth) / total_depth`. The weighted mode nudges midpoint by a bounded fraction of spread times imbalance. Quotes add a base half-spread and observed volatility, then subtract an inventory skew from both prices. For a long inventory, both quotes move down: the bid becomes less attractive and the ask becomes more competitive.
+The midpoint is `(best_bid + best_ask) / 2`. The microprice is `(best_ask * bid_depth + best_bid * ask_depth) / total_depth`. The weighted mode nudges midpoint by a bounded fraction of spread times imbalance. Quotes add a base spread on each side and observed volatility, then subtract an inventory skew from both prices. For a long inventory, both quotes move down: the bid becomes less attractive and the ask becomes more competitive.
 
-## Queue-aware simulation
+## Simulating fills
 
-At submission, visible size at the quoted level becomes estimated queue-ahead. A conservative model assumes all visible size is ahead; an optimistic model assumes only a quarter is ahead. A later trade must be at the same price and exceed queue-ahead before a fill is possible. A trade at another price does not tell us how much volume traded at the quote. Remaining size can be partially filled. This is deliberately not an exchange fill guarantee.
+At submission, visible size at the quoted level is used to estimate the volume ahead of the order. A conservative model assumes all visible size is ahead; an optimistic model assumes only a quarter is ahead. A later trade must be at the same price and exceed the estimated volume ahead before a fill is possible. A trade at another price does not tell us how much volume traded at the quote. Remaining size can be partially filled. This is deliberately not an exchange fill guarantee.
 
 ## Markouts and comparisons
 
-For each fill, record future midpoint at 5s, 30s, 60s, and 5m. Positive side-adjusted markout means the fill price was favorable. Compare an inventory-aware strategy with the static midpoint baseline on the same recorded event stream, with parameters fixed before inspecting results. Never select a denominator or a time window after looking at performance.
+For each fill, record future midpoint at 5s, 30s, 60s, and 5m. A positive markout means the later midpoint moved in favor of the fill. Compare the strategy that accounts for inventory with the midpoint baseline on the same recorded event stream, with parameters fixed before inspecting results. Never select a denominator or a time window after looking at performance.
 
 
 ## Implemented replay assumptions

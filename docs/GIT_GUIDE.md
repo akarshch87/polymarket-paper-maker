@@ -6,7 +6,7 @@ Git is the version history; GitHub is a remote collaboration and review service.
 git status
 git diff
 git add src tests
-git commit -m "feat: add local order-book state"
+git commit -m "Add local order book state"
 git log --oneline --decorate --graph
 git switch -c experiment
 git push -u origin main
