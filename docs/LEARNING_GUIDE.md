@@ -11,10 +11,10 @@
 9. Adverse selection means informed or faster flow fills the quote just before price moves against it.
 10. A markout asks whether price moved favorably after a fill.
 11. Queue position is unknown in public data, so the simulator is conservative.
-12. Partial fills reduce the false precision of a touch-based simulator.
-13. Realized P&L is closed-trade result; unrealized P&L marks current inventory.
+12. Partial fills avoid assuming a full execution as soon as a trade reaches the quote.
+13. Realized P&L comes from closed trades. Unrealized P&L comes from marking the remaining inventory.
 14. WebSockets stream changes; REST/SDK pagination discovers state and recovers from gaps.
-15. Async Python lets one process manage long-lived I/O without blocking every market.
+15. Async Python lets one process manage persistent connections without blocking every market.
 16. PostgreSQL gives durable relational state and JSONB for source payloads; Docker makes local setup repeatable.
 17. Unit tests isolate pure calculations; integration tests exercise boundaries; replay tests use the same events for fair comparisons.
 

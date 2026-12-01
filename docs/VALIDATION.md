@@ -10,9 +10,9 @@ ruff format --check .
 mypy src
 ```
 
-Both baseline and inventory-aware replay commands ran on the checked-in five-event synthetic session, with an explicit 10-bps assumed fee. Each generated metrics and a Markdown report. Those outputs illustrate execution and cannot support a live performance or expected return claim. Current SDK model inspection found version 0.10.0; the public subscription now uses `asset_ids`. No fresh live-data stream was collected in this review.
+Both strategies ran on the five event synthetic session with an assumed fee of 10 basis points. Each generated metrics and a Markdown report. Those outputs illustrate execution and cannot support a live performance or expected return claim. Current SDK model inspection found version 0.10.0; the public subscription now uses `asset_ids`. The runs used offline fixtures.
 
-GitHub Actions configuration is included, with read-only repository permissions. Remote CI success requires a verified Actions run. Docker was not run in this review.
+GitHub Actions configuration is included, with permission to read repository contents. Remote CI success requires a verified Actions run. Docker was not run in this review.
 
 ## Local recheck: November 10, 2026
 
